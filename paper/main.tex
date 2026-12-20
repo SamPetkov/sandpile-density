@@ -1,0 +1,1214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,xcolor,tikz}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{143C69}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=ink,
+ pdfauthor={Samuil Petkov},
+ pdftitle={Explicit Density Bounds for a Single-Source Sandpile on the Infinite Percolation Cluster}]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{claim}{Proposition}
+\newtheorem{lemma}[claim]{Lemma}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1.055]{cochineal}
+\usepackage[cochineal,scaled=1.045]{newtxmath}
+\definecolor{CrossRef}{HTML}{174CA0}
+\definecolor{CitationGreen}{HTML}{006955}
+\definecolor{ExternalLink}{HTML}{802F3E}
+\definecolor{ProofLink}{HTML}{693A90}
+\hypersetup{colorlinks=true,linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
+\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Explicit Density Bounds for a Single-Source Sandpile\\[3pt]
+on the Infinite Percolation Cluster\par}
+\vspace{9pt}
+{\large Samuil Petkov\par}
+{\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\par}
+{\small 15 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Start with all the grains at one vertex of the infinite bond percolation
+cluster. Once the pile stabilizes, how many grains remain per cluster
+vertex in its interior? If the mean degree on the cluster is $2m$,
+counting edges gives a lower bound of $m$ and stability gives an upper
+bound of $2m-1$. We improve both bounds by explicit positive amounts
+at every supercritical opening probability below one.
+The reason can already be seen on a square joined to the rest of the
+cluster at one corner. With the source outside the square, the other
+three vertices can hold at most two grains between them, although
+each has room for one. Attach a leaf to the opposite corner and let
+all five vertices topple. The four vertices away from the attachment
+point now hold one grain more than the number of edges between them.
+Short ladders improve both counts. Pairing exits by reflection gives
+an estimate for each possible point of attachment.
+The upper bound applies to every weak limit of the grain measures.
+For the lower bound throughout the limiting ball we use the interior
+toppling conclusion of Bou-Rabee's ball theorem.
+\end{abstract}
+
+\section{Density per Vertex}
+
+A grain can travel only along an open bond. We open each
+nearest-neighbour bond of $\Z^d$ independently with probability
+$p$, where $d\ge2$ and $p_c(d)<p<1$. Here $p_c(d)$ is the critical
+probability for bond percolation. The infinite open cluster $V$ is
+almost surely unique by the Burton--Keane argument~\cite{BK},
+in its bond version~\cite[Theorem~5.22]{Grimmett}. Write $q=1-p$ and
+let $\deg(x)$ count open bonds at $x$. To compare a grain count
+per unit volume with an edge count per cluster vertex, we need the
+fraction of sites in $V$ and half the mean degree there,
+\[
+  \theta=\PP(0\in V),\qquad m=\tfrac12\EE[\deg(0)\mid 0\in V].
+\]
+Place $n$ grains at a fixed source $o\in V$ and leave every other vertex empty.
+A vertex $x$ with at least $\deg(x)$ grains may topple, sending one grain along
+each incident open bond. Write $h_n(x)$ for the final stable height and
+$u_n(x)$ for the number of topplings at $x$, called the odometer.
+The Abelian property makes both quantities independent of the order
+of legal topplings~\cite{Dhar,BR}. Section~2 proves that this pile
+stabilizes after finitely many topplings.
+
+Bou-Rabee, Cooperman and Dario~\cite[Conjecture~6.1]{BCD} predicted a
+ball with constant limiting density. At scale $R=n^{1/d}$, Bou-Rabee's
+Theorem~1.1(a)~\cite{BR} gives such an open ball $D$ about zero.
+Write $\rho$ for the number of grains per unit of ambient volume in $D$.
+Almost surely the grain measures satisfy
+\begin{equation}\label{scale}
+ \mu_n=\frac1n\sum_{x\in V}h_n(x)\,\delta_{(x-o)/R}
+ \ \Longrightarrow\ \rho\,\mathbf 1_D(y)\,\dd y
+\end{equation}
+in the weak topology. We also use the second conclusion of the theorem. For each closed
+cube $J$ inside $D$, all cluster vertices in $o+RJ$ eventually topple.
+Spatial ergodicity gives $\theta$ cluster vertices per unit volume.
+The mean number of grains per cluster vertex in the interior is
+therefore $\lambda=\rho/\theta$.
+
+There are two simple estimates for this mean. In the cube, each
+internal edge accounts for at least one grain. Of its two endpoints,
+the first to finish toppling receives a grain from the last toppling
+of the other. At the same time, a stable vertex holds at most its
+degree minus one. Averaging gives the bounds $m$ and $2m-1$.
+Where can either count be strict?
+
+Consider a square joined to the rest of the cluster at a single corner,
+its \emph{root}. Keep the source outside the attachment and suppose
+that every vertex in it has toppled. The other three vertices have
+room for three grains but hold just two. Add a leaf to the corner
+opposite the root. The leaf ends up empty and its neighbour gains
+two grains, although we have added only one edge. The bare square
+thus improves the upper bound and the square with a leaf improves
+the lower bound. A two-by-four ladder improves both.
+
+\begin{claim}\label{main}
+The factors $A,B,C$ correspond to the bare square, the square
+with a leaf and the ladder, respectively. They account for the choice
+of axes and the prescribed bonds. The cost of reaching infinity
+from the root while avoiding the other vertices of the attachment
+is estimated in Section~4. Put
+\[
+ A=\binom d2 p^4 q^{6d-6},\qquad
+ B=\binom d2(2d-2)p^6q^{8d-8},\qquad
+ C=d(d-1)p^{10}q^{14d-17}.
+\]
+For $N=4,8$ set $g_N=(1-(1-1/N)q^{2d})^{-1}$ and put
+$a=\min\{2,q^{-1}\}$. Define
+\begin{equation}\label{bound}
+ \lambda_-=m+g_4 B+g_8 C,\qquad
+ \lambda_+=2m-1-g_4 A-a g_8 C.
+\end{equation}
+A second estimate counts the possible exits from each root
+separately. For this estimate put
+\[
+ T=d+3,\qquad \beta=\frac{p^T}{1-q^{2d}},\qquad
+ \alpha=\max\{g_4,4\beta/p\},
+\]
+\[
+ \alpha_-=\max\{g_8,4(1+2/q)\beta\},\qquad
+ \alpha_+=\max\{a g_8,4(2+1/q)\beta\}.
+\]
+Under the two conclusions of Bou-Rabee's theorem above, we have
+\begin{equation}\label{sharp}
+\begin{aligned}
+ \lambda_-\ \le\ \lambda_-^*
+   &:=m+\alpha B+\alpha_- C\ \le\ \lambda,\\
+ \lambda\ \le\ \lambda_+^*
+   &:=2m-1-\alpha A-\alpha_+ C\ \le\ \lambda_+ .
+\end{aligned}
+\end{equation}
+Independently of the ball theorem, with $s_p=(1-p^3)^{2d-2}(1-p^9)$,
+\begin{equation}\label{degree}
+ \max\left\{1+(d-1)g_4 p^4,\frac{dp}{1-q^{2d}}\right\}
+ \ \le\ m\ \le\ dp+\frac{dq\,s_p}{1+(2d-1)s_p}\ \le\ dp+\frac q2 .
+\end{equation}
+For fixed $d$ as $p\uparrow1$,
+\begin{equation}\label{expansion}
+ m=dp+dp\,q^{2d}+d p^2(2d-1-q)q^{4d-2}+O_d(q^{6d-4}).
+\end{equation}
+\end{claim}
+
+Since $s_p<1$, the last inequality in~\eqref{degree} is strict.
+Using $g_4,g_8,a>1$ in~\eqref{bound} gives
+\[
+ \boxed{\quad m+B+C < \lambda < 2m-1-A-C < (2d-1)p-A-C.\quad}
+\]
+As $p\uparrow1$ at fixed $d$, the ladder terms in~\eqref{sharp} have
+order $q^{14d-18}$, smaller than either square term. Since $\alpha\to4$,
+\[
+ \lambda_-^*-m\sim 4\binom d2(2d-2)q^{8d-8},\qquad
+ 2m-1-\lambda_+^*\sim 4\binom d2 q^{6d-6}.
+\]
+The endpoints $\lambda_-^*,\lambda_+^*$ tend to $d$ and $2d-1$.
+These estimates leave the limit of $\lambda$ undetermined.
+Section~\ref{bulk} gives a local argument independent of the ball theorem.
+
+Figure~\ref{corrections} shows the size of the two corrections in the plane.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,
+    edgegain/.style={draw=ink,line width=1.1pt},
+    capgain/.style={draw=orange!76!black,dash pattern=on 4.3pt off 2pt,line width=1.1pt},
+    gridline/.style={draw=black!18,line width=.34pt}]
+\begin{scope}
+\node[anchor=west] at (-.9,4.52) {\textbf{(a)}\enspace Grains per vertex};
+\foreach \k in {3,4,...,10}{
+ \pgfmathsetmacro{\h}{4*(10-\k)/7}
+ \draw[gridline] (0,\h)--(6,\h);
+ \node[anchor=east] at (0,\h) {$10^{-\k}$};}
+\foreach \x/\lab in {0/0.55,1.5/0.65,3/0.75,4.5/0.85,6/0.95}{
+ \draw (\x,0)--++(0,-.08) node[below] {$\lab$};}
+\draw (0,4)--(0,0)--(6,0);
+\draw[edgegain] plot coordinates {
+(0.0000,3.42084) (0.0750,3.41192) (0.1500,3.40264) (0.2250,3.39301) (0.3000,3.38302)
+(0.3750,3.37266) (0.4500,3.36192) (0.5250,3.35081) (0.6000,3.33932) (0.6750,3.32744)
+(0.7500,3.31517) (0.8250,3.30250) (0.9000,3.28942) (0.9750,3.27593) (1.0500,3.26203)
+(1.1250,3.24769) (1.2000,3.23291) (1.2750,3.21770) (1.3500,3.20202) (1.4250,3.18589)
+(1.5000,3.16928) (1.5750,3.15219) (1.6500,3.13461) (1.7250,3.11652) (1.8000,3.09791)
+(1.8750,3.07876) (1.9500,3.05908) (2.0250,3.03883) (2.1000,3.01802) (2.1750,2.99661)
+(2.2500,2.97459) (2.3250,2.95195) (2.4000,2.93301) (2.4750,2.91577) (2.5500,2.89779)
+(2.6250,2.87905) (2.7000,2.85954) (2.7750,2.83923) (2.8500,2.81809) (2.9250,2.79611)
+(3.0000,2.77324) (3.0750,2.74947) (3.1500,2.72477) (3.2250,2.69908) (3.3000,2.67239)
+(3.3750,2.64466) (3.4500,2.61583) (3.5250,2.58587) (3.6000,2.55474) (3.6750,2.52237)
+(3.7500,2.48873) (3.8250,2.45374) (3.9000,2.41734) (3.9750,2.37947) (4.0500,2.34005)
+(4.1250,2.29901) (4.2000,2.25624) (4.2750,2.21167) (4.3500,2.16518) (4.4250,2.11665)
+(4.5000,2.06597) (4.5750,2.01300) (4.6500,1.95757) (4.7250,1.89953) (4.8000,1.83867)
+(4.8750,1.77479) (4.9500,1.70766) (5.0250,1.63699) (5.1000,1.56248) (5.1750,1.48379)
+(5.2500,1.40052) (5.3250,1.31220) (5.4000,1.21831) (5.4750,1.11820) (5.5500,1.01114)
+(5.6250,0.89625) (5.7000,0.77244) (5.7750,0.63841) (5.8500,0.49254) (5.9250,0.33277)
+(6.0000,0.15646)};
+\draw[capgain] plot coordinates {
+(0.0000,3.94010) (0.0750,3.93211) (0.1500,3.92385) (0.2250,3.91533) (0.3000,3.90655)
+(0.3750,3.89751) (0.4500,3.88819) (0.5250,3.87860) (0.6000,3.86872) (0.6750,3.85857)
+(0.7500,3.84812) (0.8250,3.83739) (0.9000,3.82635) (0.9750,3.81502) (1.0500,3.80337)
+(1.1250,3.79141) (1.2000,3.77913) (1.2750,3.76652) (1.3500,3.75359) (1.4250,3.74033)
+(1.5000,3.72672) (1.5750,3.71275) (1.6500,3.69842) (1.7250,3.68371) (1.8000,3.66863)
+(1.8750,3.65315) (1.9500,3.63727) (2.0250,3.62098) (2.1000,3.60426) (2.1750,3.58712)
+(2.2500,3.56952) (2.3250,3.55146) (2.4000,3.53742) (2.4750,3.52532) (2.5500,3.51267)
+(2.6250,3.49946) (2.7000,3.48567) (2.7750,3.47128) (2.8500,3.45627) (2.9250,3.44063)
+(3.0000,3.42433) (3.0750,3.40734) (3.1500,3.38966) (3.2250,3.37125) (3.3000,3.35208)
+(3.3750,3.33213) (3.4500,3.31136) (3.5250,3.28975) (3.6000,3.26726) (3.6750,3.24384)
+(3.7500,3.21946) (3.8250,3.19408) (3.9000,3.16765) (3.9750,3.14011) (4.0500,3.11141)
+(4.1250,3.08149) (4.2000,3.05029) (4.2750,3.01773) (4.3500,2.98373) (4.4250,2.94820)
+(4.5000,2.91106) (4.5750,2.87220) (4.6500,2.83150) (4.7250,2.78884) (4.8000,2.74407)
+(4.8750,2.69703) (4.9500,2.64754) (5.0250,2.59540) (5.1000,2.54038) (5.1750,2.48222)
+(5.2500,2.42062) (5.3250,2.35524) (5.4000,2.28566) (5.4750,2.21142) (5.5500,2.13197)
+(5.6250,2.04662) (5.7000,1.95459) (5.7750,1.85489) (5.8500,1.74629) (5.9250,1.62726)
+(6.0000,1.49581)};
+\node at (3,-.82) {Opening probability $p$};
+\end{scope}
+\begin{scope}[xshift=8.05cm]
+\node[anchor=west] at (-.8,4.52) {\textbf{(b)}\enspace Ratio to the leading term};
+\foreach \y/\lab in {0/0,1/0.25,2/0.50,3/0.75,4/1}{
+ \draw[gridline] (0,\y)--(6,\y);
+ \node[anchor=east] at (0,\y) {$\lab$};}
+\foreach \x/\lab in {0/0.55,2/0.70,4/0.85,6/1}{
+ \draw (\x,0)--++(0,-.08) node[below] {$\lab$};}
+\draw (0,4)--(0,0)--(6,0);
+\draw[edgegain] plot coordinates {
+(0.0000,0.02882) (0.0667,0.03041) (0.1333,0.03206) (0.2000,0.03379) (0.2667,0.03560)
+(0.3333,0.03750) (0.4000,0.03948) (0.4667,0.04154) (0.5333,0.04370) (0.6000,0.04596)
+(0.6667,0.04831) (0.7333,0.05077) (0.8000,0.05333) (0.8667,0.05600) (0.9333,0.05878)
+(1.0000,0.06168) (1.0667,0.06471) (1.1333,0.06786) (1.2000,0.07114) (1.2667,0.07455)
+(1.3333,0.07810) (1.4000,0.08180) (1.4667,0.08564) (1.5333,0.08964) (1.6000,0.09380)
+(1.6667,0.09812) (1.7333,0.10260) (1.8000,0.10726) (1.8667,0.11210) (1.9333,0.11712)
+(2.0000,0.12233) (2.0667,0.12774) (2.1333,0.13569) (2.2000,0.14548) (2.2667,0.15589)
+(2.3333,0.16697) (2.4000,0.17875) (2.4667,0.19127) (2.5333,0.20457) (2.6000,0.21869)
+(2.6667,0.23368) (2.7333,0.24959) (2.8000,0.26645) (2.8667,0.28433) (2.9333,0.30327)
+(3.0000,0.32334) (3.0667,0.34458) (3.1333,0.36706) (3.2000,0.39085) (3.2667,0.41600)
+(3.3333,0.44259) (3.4000,0.47069) (3.4667,0.50036) (3.5333,0.53170) (3.6000,0.56478)
+(3.6667,0.59969) (3.7333,0.63650) (3.8000,0.67533) (3.8667,0.71625) (3.9333,0.75938)
+(4.0000,0.80481) (4.0667,0.85265) (4.1333,0.90302) (4.2000,0.95603) (4.2667,1.01181)
+(4.3333,1.07048) (4.4000,1.13219) (4.4667,1.19705) (4.5333,1.26524) (4.6000,1.33688)
+(4.6667,1.41215) (4.7333,1.49121) (4.8000,1.57422) (4.8667,1.66138) (4.9333,1.75287)
+(5.0000,1.84889) (5.0667,1.94964) (5.1333,2.05534) (5.2000,2.16621) (5.2667,2.28251)
+(5.3333,2.40446) (5.4000,2.53234) (5.4667,2.66641) (5.5333,2.80698) (5.6000,2.95433)
+(5.6667,3.10878) (5.7333,3.27068) (5.8000,3.44037) (5.8667,3.61822) (5.9333,3.80463)
+(6,4)};
+\draw[capgain] plot coordinates {
+(0.0000,0.09460) (0.0667,0.09795) (0.1333,0.10140) (0.2000,0.10493) (0.2667,0.10856)
+(0.3333,0.11228) (0.4000,0.11610) (0.4667,0.12002) (0.5333,0.12404) (0.6000,0.12816)
+(0.6667,0.13239) (0.7333,0.13672) (0.8000,0.14117) (0.8667,0.14572) (0.9333,0.15038)
+(1.0000,0.15516) (1.0667,0.16005) (1.1333,0.16506) (1.2000,0.17020) (1.2667,0.17547)
+(1.3333,0.18086) (1.4000,0.18638) (1.4667,0.19203) (1.5333,0.19780) (1.6000,0.20371)
+(1.6667,0.20976) (1.7333,0.21594) (1.8000,0.22225) (1.8667,0.22871) (1.9333,0.23532)
+(2.0000,0.24206) (2.0667,0.24896) (2.1333,0.26067) (2.2000,0.27558) (2.2667,0.29123)
+(2.3333,0.30766) (2.4000,0.32489) (2.4667,0.34298) (2.5333,0.36194) (2.6000,0.38182)
+(2.6667,0.40265) (2.7333,0.42448) (2.8000,0.44734) (2.8667,0.47128) (2.9333,0.49633)
+(3.0000,0.52255) (3.0667,0.54998) (3.1333,0.57867) (3.2000,0.60867) (3.2667,0.64003)
+(3.3333,0.67280) (3.4000,0.70703) (3.4667,0.74279) (3.5333,0.78012) (3.6000,0.81910)
+(3.6667,0.85978) (3.7333,0.90222) (3.8000,0.94649) (3.8667,0.99266) (3.9333,1.04080)
+(4.0000,1.09097) (4.0667,1.14326) (4.1333,1.19774) (4.2000,1.25449) (4.2667,1.31358)
+(4.3333,1.37510) (4.4000,1.43914) (4.4667,1.50578) (4.5333,1.57511) (4.6000,1.64724)
+(4.6667,1.72224) (4.7333,1.80022) (4.8000,1.88128) (4.8667,1.96553) (4.9333,2.05307)
+(5.0000,2.14401) (5.0667,2.23845) (5.1333,2.33653) (5.2000,2.43835) (5.2667,2.54404)
+(5.3333,2.65372) (5.4000,2.76753) (5.4667,2.88558) (5.5333,3.00802) (5.6000,3.13498)
+(5.6667,3.26661) (5.7333,3.40305) (5.8000,3.54446) (5.8667,3.69098) (5.9333,3.84277)
+(6,4)};
+\draw[fill=white,line width=.8pt] (6,4) circle (2pt);
+\node at (3,-.82) {Opening probability $p$};
+\end{scope}
+\draw[edgegain] (.55,-1.47)--(1.38,-1.47) node[right,black] {Edge correction $\lambda_-^*-m$};
+\draw[capgain] (7,-1.47)--(7.83,-1.47) node[right,black] {Capacity correction $2m-1-\lambda_+^*$};
+\end{tikzpicture}
+\caption{How much do the attachments add to the lower bound and subtract
+from the upper bound in dimension two? Panel (a) evaluates the two
+corrections in~\eqref{sharp} on a logarithmic scale. Panel (b) divides
+the edge correction by $8q^8$ and the capacity correction by $4q^6$.
+The open circle marks their common limiting ratio as $p$ tends to one.
+Neither plot requires an estimate of $m$.}
+\label{corrections}
+\end{figure}
+
+\paragraph{Which limit is being taken?}
+We first let $n$ grow at fixed $p<1$. The attachments used here
+disappear at $p=1$, where Pegden and Smart~\cite[Theorem~1.1]{PS}
+proved weak-star convergence for the single-source pile. In both
+experiments the initial pile is prescribed. Sampling a stationary
+sandpile on the square lattice gives a mean height of $17/8$ when
+heights start at zero~\cite[Corollary~2]{LP}. Caracciolo and
+Sportiello~\cite{CS} recover this value by integrating the height
+probabilities. The threshold for stabilization under random loading
+is a separate quantity~\cite{FLW}. In~\eqref{scale} the only
+randomness comes from the bonds.
+
+\section{What the Last Topplings Determine}
+
+For finite $U\subset V$, let $E(U)$ be the set of open edges with both
+endpoints in $U$. Suppose all vertices in $U$ have toppled.
+In a legal stabilization, list the vertices of $U$ in increasing order
+of their last toppling times.
+Write $b_U(x)$ for the number of neighbours of $x$ in $U$ that occur later.
+Each of these neighbours sends $x$ a grain after $x$ has finished toppling.
+It follows that
+\begin{equation}\label{elementary}
+ b_U(x)\le h_n(x)\le\deg(x)-1,\qquad
+ \sum_{x\in U}b_U(x)=|E(U)|.
+\end{equation}
+Each edge is counted at its earlier endpoint. Le Borgne and
+Rossin~\cite{LR} used the internal edge count on the square lattice.
+Fey-den Boer and Redig~\cite[Lemma~4.11]{FR} derived bounds on the
+mean height of the toppled set by burning, and Levine and
+Peres~\cite[Sec.~4]{LP09} gave the last-toppling argument for subsets
+of that set. Bou-Rabee~\cite{BR}
+uses the same count on the percolation cluster. In a large cube
+the two bounds give $m$ and $2m-1$ per cluster vertex. To improve
+them we will compare the total height on a small subgraph with both
+sides of~\eqref{elementary}.
+
+The lower bound also proves termination on any infinite connected
+locally finite graph. Apply it at the end of a finite legal prefix
+to the entire set of vertices toppled so far, using their current
+heights. This set is connected when nonempty, since a new vertex
+other than $o$ must have received a grain from a previous toppling.
+It has at most $n+1$ vertices by the edge count. An infinite sequence
+would therefore topple some vertex infinitely often. Every neighbour
+would then have to topple infinitely often too, since its height never
+exceeds $n$. Connectedness gives a contradiction.
+
+\paragraph{A single point of attachment.}
+Let $H$ be a finite connected open subgraph of $V$ with a distinguished
+vertex $r$, its root. Write $S=V(H)\setminus\{r\}$. Every open edge incident
+to $S$ must belong to $H$, and we require $o\notin S$. Thus only $r$
+can connect $H$ to the rest of $V$.
+
+Suppose first that $V(H)\subset U$. The root must be first in the order
+restricted to $H$. If $x\in S$ were
+first, every neighbour of $x$ would topple later, contradicting stability.
+Consequently the part of the edge count in~\eqref{elementary} assigned to
+$S$ is exactly $|E(S)|$. All edges from $r$ to $S$ are charged to $r$.
+
+\paragraph{Burning.}
+The order of last topplings gives a necessary condition on the
+heights that we can check without reconstructing the evolution. We use the
+\emph{burning test} described by Dhar~\cite{DharReview}.
+Remove $r$ first. Then remove any vertex whose height is at least
+the number of its neighbours still present. Keep the heights fixed
+throughout. They pass the test if some sequence of removals empties
+$H$. When every vertex has toppled, the order of last topplings
+is such a sequence by~\eqref{elementary}.
+
+Even if part of $H$ never topples, conservation of grains imposes
+a second constraint. Measure topplings relative to the root by
+setting $w(x)=u_n(r)-u_n(x)$ on $H$, so $w(r)=0$.
+Each $x\in S$ starts empty. Counting grains entering and leaving $x$ gives
+\begin{equation}\label{lap}
+ h_n(x)=\sum_{y\sim x}\big(u_n(y)-u_n(x)\big)
+       =\sum_{y\sim x}\big(w(x)-w(y)\big)=:(Lw)(x).
+\end{equation}
+Here $y\sim x$ denotes an open edge. The operator $L$ is the graph
+Laplacian with the root pinned to zero, in the positive sign convention.
+
+Now treat $r$ as a sink. Two height vectors on $S$ are equivalent
+when their difference is $Lv$ for an integer $v$ pinned at $r$.
+Each class contains a unique recurrent representative~\cite[Theorem~2.11]{Jarai}.
+A stable vector is recurrent precisely when every nonempty $T\subset S$
+contains a vertex with at least as many grains as neighbours
+in $T$~\cite[Lemma~4.2]{HLM}. The first vertex of $T$ removed by the
+burning test has this property. Conversely, applying the condition to
+the remaining vertices at each step gives a burning order
+\cite[Section~4]{Jarai}. Since~\eqref{lap} puts $h_n$ in the zero
+class on $S$, passing the test identifies it with the identity of
+the sandpile group.
+Dukes and Selig~\cite[Theorem~3.2]{DS} describe how recurrent states
+decompose at a cut vertex. Here we also need a bound before all the
+vertices have toppled.
+
+To bound the mass we compare potentials. For a stabilizable pile on
+$\Z^d$, least action says
+that the legal odometer is the smallest nonnegative stabilizing
+toppling count~\cite[Lemma~2.3]{FLP}. Here we compare the differences
+$u_n(r)-u_n(x)$. The pointwise bound below is the zero-configuration
+case of maximal action due to Alfaro, Valencia and
+Vargas~\cite[Lemma~2.3 and Corollary~2.5]{AVV}. When we sum the Laplacian,
+only edges at the root remain. This gives a bound on the total
+mass off the root.
+
+\begin{lemma}\label{burn}
+Suppose $w,w'$ are integer valued on $H$, vanish at $r$, and give
+stable nonnegative heights $Lw,Lw'$ on $S$. If $Lw'$ passes the
+burning test, then $w\le w'$ and
+$\sum_{x\in S}Lw(x)\le\sum_{x\in S}Lw'(x)$.
+If both pass, then $w=w'$.
+\end{lemma}
+\begin{proof}
+If $w-w'$ has a positive maximum, let $T$ be
+the set on which it is attained. Then $T\subset S$. For $x\in T$, each
+neighbour outside $T$ contributes at least one to $L(w-w')(x)$ by
+integrality. Write $\deg_T(x)$ for the number of neighbours in $T$.
+At the first $x\in T$ removed in a burning order for $Lw'$, we have
+\[
+ Lw'(x)\ge\deg_T(x),\qquad L(w-w')(x)\ge\deg(x)-\deg_T(x).
+\]
+Adding gives $Lw(x)\ge\deg(x)$, contradicting stability. Hence $w\le w'$.
+All terms from edges internal to $S$ cancel in the sum of the Laplacian,
+leaving only the edges at $r$. In particular,
+\[
+  \sum_{x\in S}Lw(x)=\sum_{\substack{x\in S\\x\sim r}}w(x)
+  \ \le\ \sum_{\substack{x\in S\\x\sim r}}w'(x)=\sum_{x\in S}Lw'(x).
+\]
+If both height vectors pass, interchanging $w$ and $w'$ gives equality
+of the potentials throughout $H$.
+\end{proof}
+
+\section{Squares and Ladders}
+
+We now compute the mass off the root for each attachment.
+The \emph{core} is either an open unit square or a full ladder of two rows
+and four columns in a coordinate plane, with all rungs present. We also
+allow a square with one leaf attached to the corner opposite $r$. Each
+graph must satisfy the attachment condition of Section~2. Reflection
+and rotation leave two choices of root on the ladder.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.03cm,
+  bond/.style={line width=.85pt},
+  site/.style={draw,circle,fill=white,minimum size=5.8mm,inner sep=0pt,font=\small},
+  root/.style={site,fill=black,text=white},
+  lab/.style={font=\small,anchor=north}]
+\foreach \offset/\height in {0/0,3.0/2}{
+ \begin{scope}[xshift=\offset cm]
+ \draw[bond] (0,1) rectangle (1,0);
+ \ifnum\height=2
+  \draw[bond] (1,0)--(2,0);
+  \node[site] at (2,0) {0};
+  \node[lab] at (1,-.52) {Square with leaf};
+ \else
+  \node[lab] at (.5,-.52) {Square};
+ \fi
+ \node[root] at (0,1) {$r$};
+ \node[site] at (1,1) {1};
+ \node[site] at (0,0) {1};
+ \node[site] at (1,0) {\height};
+ \end{scope}}
+\foreach \offset in {6.65,11.05}{
+ \begin{scope}[xshift=\offset cm]
+ \draw[bond] (0,1) rectangle (3,0) (1,0)--(1,1) (2,0)--(2,1);
+ \end{scope}}
+\begin{scope}[xshift=6.65cm]
+ \node[root] at (0,1) {$r$};
+ \foreach \x/\y/\h in {1/1/2,2/1/2,3/1/1,0/0/1,1/0/2,2/0/1,3/0/1}
+  \node[site] at (\x,\y) {\h};
+ \node[lab] at (1.5,-.52) {Corner root};
+\end{scope}
+\begin{scope}[xshift=11.05cm]
+ \node[root] at (1,1) {$r$};
+ \foreach \x/\y/\h in {0/1/1,2/1/1,3/1/1,0/0/1,1/0/2,2/0/2,3/0/0}
+  \node[site] at (\x,\y) {\h};
+ \node[lab] at (1.5,-.52) {Interior root};
+\end{scope}
+\end{tikzpicture}
+\caption{Heights after every vertex in the drawing has toppled.
+Only the black vertex has open bonds leading outside. Its height
+is left unspecified.}
+\label{graphs}
+\end{figure}
+
+On either square, name the three nonroots $a,b,c$ clockwise from $r$,
+and call the leaf $\ell$ if present. Taking $w=(1,1,1)$ gives heights
+$(1,0,1)$ on the bare square. We can remove $a,c,b$ in that order.
+With the leaf, $w=(2,3,2,3)$ in the order $a,b,c,\ell$ gives $(1,2,1,0)$.
+After $a$ burns, $b$ has two neighbours left, so $a,b,c,\ell$ works.
+This second identity also follows from the even-cycle calculation in
+Gao and Li~\cite[proof of Proposition~5.1]{GL}. The extra leaf stays
+empty, yet it raises the height at $b$ by two. With one additional
+internal edge this leaves a gain of one grain.
+
+For the ladders, name the top row $a,b,c,d$ and the bottom row $e,f,g,h$
+from left to right. The following entries are in their geometric positions.
+The star marks the omitted root height.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}l}
+ r&w&Lw&\text{Order after }r\\[3pt]
+ a&\begin{pmatrix}0&6&9&10\\4&7&9&10\end{pmatrix}
+  &\begin{pmatrix}*&2&2&1\\1&2&1&1\end{pmatrix}&b,c,d,e,f,g,h\\[7pt]
+ b&\begin{pmatrix}2&0&3&4\\3&3&4&4\end{pmatrix}
+  &\begin{pmatrix}1&*&1&1\\1&2&2&0\end{pmatrix}&a,e,f,g,c,d,h
+\end{array}
+\]
+For instance, in the second ladder $Lw(g)=3\cdot4-3-3-4=2$.
+All the displayed heights are stable, and the orders verify burning.
+Lemma~\ref{burn} therefore gives the heights in Figure~\ref{graphs}.
+
+Let $M$ be the sum of the displayed heights off the root.
+The stable capacity of these vertices is
+$K=\sum_{x\in S}(\deg(x)-1)$. Once all vertices have toppled,
+$M-|E(S)|$ is the excess over the edge count in~\eqref{elementary}.
+For every $n$, at least $K-M$ units of stable capacity remain unused
+by Lemma~\ref{burn}.
+
+In the terminology of Kassel and Wilson~\cite[eq.~(11)]{KW},
+the excess is the \emph{level} of this recurrent configuration. Indeed,
+subtracting $|E(H)|-\deg_H(r)$ from its mass subtracts exactly
+$|E(S)|$. Merino
+L\'opez's formula~\cite{Merino} counts all recurrent configurations by
+level, as recalled in~\cite[Theorem~6]{LP}. Here the zero class picks
+out just one of them. Summing the degrees on $S$ gives a check
+on the excess and deficit in the table,
+\[
+ (M-|E(S)|)+(K-M)=K-|E(S)|=|E(H)|-|V(H)|+1 .
+\]
+This is the number of independent cycles of the attachment. The excess
+and deficit therefore sum to one on either square and to three on either
+ladder.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Attachment & $|E(S)|$ & $M$ & $K$ & Excess & Deficit\\
+\midrule
+Square & 2&2&3&0&1\\
+Square with leaf & 3&4&4&1&0\\
+Ladder, corner root & 8&10&11&2&1\\
+Ladder, interior root & 7&8&10&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the gains add.}
+Each core has a cycle through all its vertices and hence stays connected
+on deletion of any one vertex. A leaf has degree one and cannot belong
+to a core. Suppose a second core meets a nonroot of the first core.
+To reach a vertex outside the first attachment it would have to pass
+through the first root. Deleting that root would then disconnect the
+second core. Thus the second core lies in the first. Choose a vertex of the
+second core different from both roots. It is a nonroot in the second
+core met by the first. Reversing the argument gives the other inclusion.
+
+On a fixed qualifying core the root is the unique vertex that can start
+an infinite simple open path avoiding the rest of the core. Indeed,
+the root has such a path since it belongs to $V$, while the only possible
+exit at a nonroot ends at a leaf. Once the root is fixed, the open bonds
+at the other vertices determine the decoration. Finally a shared leaf
+forces a shared nonroot neighbour. Thus distinct attachments can share
+only roots, whose heights are excluded from both gains. In particular
+their open edge sets are disjoint.
+
+\section{How Often the Attachments Occur}
+
+How many attachments of each type should we expect per lattice
+site? At this stage we count only the geometry and the connection
+to infinity. We average over all lattice sites, before conditioning
+on membership in $V$. Neither the position of the source nor the
+history of topplings enters this count.
+
+Anchor each core at its coordinatewise minimum. An unordered pair
+of axes determines a square. For a ladder we also specify the long
+axis. This lists each translated core once. We sum over all possible
+roots, including the four choices in each symmetry class on the ladder.
+
+\paragraph{The bond count.}
+Let $s=|S|$, let $e$ count all edges of $H$, and let $t$ be the degree
+of $r$ within $H$. There are $2ds$ lattice bond ends at the nonroots.
+The required open bonds use $2e-t$ of them. Every other bond touching $S$
+must be closed. Since the drawings contain every lattice adjacency between
+their vertices, these remaining bonds are all distinct. Their number is
+\begin{equation}\label{close}
+  2ds-2e+t=
+  \begin{cases}
+     6d-6 &\text{for a square},\\
+     8d-8 &\text{for a square with leaf},\\
+     14d-20+t &\text{for a ladder, with }t=2\text{ or }3 .
+  \end{cases}
+\end{equation}
+
+\paragraph{An exit to infinity.}
+Fix a square or ladder $Q$ and write $N=|Q|$. When a vertex of $Q$
+lies in $V$, an infinite simple open path from it has a last visit
+to $Q$. This observation gives an exit with probability at least
+$\theta$. The estimate misses configurations in which the chosen
+vertex is isolated but another vertex of $Q$ has an exit.
+The following lemma counts some of these configurations.
+
+\begin{lemma}\label{exit}
+For each $r\in Q$ let $F_r$ be an event determined by bonds that do
+not touch $Q\setminus\{r\}$. Suppose $E=\bigcup_{r\in Q}F_r$ contains
+$\{x\in V\}$ for every $x\in Q$. Then
+\[
+  \sum_{r\in Q}\PP(F_r)\ \ge\ \PP(E)\ \ge\ \theta g_N .
+\]
+\end{lemma}
+\begin{proof}
+Put $E_{-x}=\bigcup_{r\ne x}F_r$. It is independent of the event that
+all $2d$ bonds at $x$ are closed. If both events occur, then $E$ holds
+and $x\notin V$. Thus
+\[
+  \PP(E)-\theta\ \ge\ q^{2d}\PP(E_{-x}).
+\]
+On $E$ at least $N-1$ of the events $E_{-x}$ hold. Summing over $x$
+gives $N(\PP(E)-\theta)\ge (N-1)q^{2d}\PP(E)$, as required.
+\end{proof}
+
+Take $F_r$ to be the event that an infinite simple open path starts at
+$r$ and thereafter avoids $Q$. The last visit gives the covering
+assumption of Lemma~\ref{exit}. Moreover $F_r$ uses no bond that we
+prescribe for a bare square or ladder rooted at $r$. Write $P_r$ for
+the probability of that rooted attachment. By independence and
+\eqref{close}, on a square $P_r=p^4q^{6d-6}\PP(F_r)$, giving intensity
+at least $\theta g_4 A$ over the $\binom d2$ coordinate planes.
+
+On a ladder, each of the ten internal bonds must be open. Writing
+$I$ for the four interior roots and $J_0$ for the four corner roots,
+we obtain
+\[
+ P_r=p^{10}q^{14d-17}\PP(F_r)
+ \begin{cases}
+  1/q & r\in J_0,\\
+  1   & r\in I.
+ \end{cases}
+\]
+The deficit is one for a corner root and two for an interior root. Therefore
+\[
+ \sum_{r\in J_0}P_r+2\sum_{r\in I}P_r
+ \ \ge\ a p^{10}q^{14d-17}\sum_{r\in Q}\PP(F_r)
+ \ \ge\ a p^{10}q^{14d-17}\theta g_8 .
+\]
+There are two choices of long axis per coordinate plane. Summing over
+these orientations gives a deficit per site of at least $\theta a g_8 C$.
+For the excess, counting only one grain per ladder gives at least
+$\theta g_8 C$ per site.
+
+\paragraph{Reserving a site for the leaf.}
+For a square $Q$ assign to each corner $x$ a lattice neighbour $f(x)$
+outside $Q$. The four sites are distinct since no exterior site neighbours
+two corners. Let $G_r$ be the event that an infinite simple open path
+starts at either $r$ or $f(r)$ and thereafter avoids $Q\cup f(Q)$.
+The last visit to this enlarged set belongs to some pair $\{r,f(r)\}$.
+For $x\ne r$ in $Q$, the event $G_r$ still inspects no bond at $x$.
+Thus Lemma~\ref{exit} gives $\sum_{r\in Q}\PP(G_r)\ge\theta g_4$.
+Require the extra bond $rf(r)$ to be open. Either starting point then
+gives an escape from $r$.
+
+If $x$ is opposite $r$, attach the leaf at $f(x)$. Open the five edges of
+this graph and close the $8d-8$ other bonds at its nonroots. The event
+$G_r$ uses none of these bonds and does not inspect $rf(r)$, since both
+ends of this last bond lie in the enlarged set and a path in $G_r$
+leaves it immediately. Hence the sum over roots is at least
+$\theta g_4 p^6q^{8d-8}$ for this assignment.
+At each corner list its $2d-2$ exterior neighbours and let the $j$th
+assignment choose the $j$th neighbour at all four corners. For a fixed
+root these choices give distinct, mutually exclusive leaf positions.
+Summing over assignments and planes gives the intensity bound
+\[
+  \binom d2(2d-2)\,\theta g_4\,
+  \underbrace{p}_{\text{escape bond}}\,
+  \underbrace{p^5 q^{8d-8}}_{\text{square and leaf}}
+  =\theta g_4 B.
+\]
+Only this lower bound uses the extra escape bond. In the actual count
+we include every square with the required leaf and an exit to infinity
+through its root, whatever the first step of that exit.
+
+\paragraph{Connecting every possible root to the exterior.}
+The last-visit argument gives at least one exit among all the roots.
+When $p$ is close to one, we can afford to open a few more bonds and
+obtain a bound for each root separately.
+
+Fix the rooted shape $H$, including the position of the leaf if present.
+Let $B_0$ be its smallest axis-parallel lattice box, with side lengths
+$b_i$ counted in sites. Enlarge each interval by one step at both ends
+to obtain $B_1$ with boundary $\Sigma=B_1\setminus B_0$. Let $W$ be
+the event that some $x\in\Sigma$ starts an infinite simple open path
+whose subsequent vertices all lie outside $B_1$. The set of such exits
+is determined by bonds with at least one endpoint outside $B_1$.
+
+An infinite simple open path from $r$ has a last visit to $B_1$, so
+$\{r\in V\}$ implies $W$ and the opening of at least one bond at $r$.
+Every bond at $r$ lies inside $B_1$, whence
+\[
+  \theta\le (1-q^{2d})\PP(W).
+\]
+Given the exterior bonds, it suffices to open a path from $r$ to
+one of the exits. We take its first step onto $\Sigma$ and stay there.
+These bonds are independent of every prescription at the nonroots,
+including the closures in~\eqref{close}. To control the cost of a long
+path, we pair each boundary site with its reflection.
+
+Fix a neighbour $y$ of $r$ on $\Sigma$. There is always one, since a
+leaf extends the box away from the root and on a ladder one may step
+out across a long side. Translate $B_1$ to $\prod_i[0,w_i]\cap\Z^d$
+with $w_i=b_i+1$, and write $x^*=w-x$ for central reflection.
+Let $L(x)$ be one plus the distance from $y$ to $x$ along lattice bonds
+of $\Sigma$. Then
+\[
+ L(x)+L(x^*)\le 2+\sum_i w_i.
+\]
+Indeed, take a boundary coordinate $i$ of $y$. If $x$ has a boundary
+coordinate $j\ne i$, we can reach either target by first adjusting
+coordinate $j$ on the starting face and then finishing on the target
+face. The two paths together use at most $w_k$ steps in coordinate $k$
+since $|y_k-x_k|+|y_k-x_k^*|\le w_k$. Otherwise, after interchanging
+the targets if needed, $x_i=y_i$ and $x^*$ lies on the opposite face.
+Reach $x$ directly on the starting face. For $x^*$ go via the nearer
+of the two routes through an endpoint of another coordinate $j\ne i$.
+The combined cost in this coordinate is exactly
+\[
+ |y_j-x_j|+\min\{y_j+x_j^*,\,2w_j-y_j-x_j^*\}=w_j.
+\]
+All other coordinates cost at most their widths as before.
+
+On $W$ let $X$ and $Y$ be the first and last eligible exit sites
+in lexicographic order.
+Reflection preserves the exterior bond law and reverses the order,
+so $Y$ has the conditional law of $X^*$. The reflected site $X^*$
+need not be an exit in the given configuration. Choose a shortest
+route via $y$ to each of $X$ and $Y$. Opening either one suffices,
+even if the routes share bonds. Given the exterior bonds, the
+probability of success is at least the larger of the two route
+probabilities and hence at least their average. Taking expectations
+and using reflection gives the following bound on the probability
+$\pi_r$ of an infinite open path from $r$ avoiding $S$,
+\[
+ \pi_r\ge \PP(W)\,\EE\left[
+   \frac{p^{L(X)}+p^{L(X^*)}}2\,\middle|\,W\right]
+ \ge \PP(W)\,p^{1+\frac12\sum_i w_i}.
+\]
+The last step uses the arithmetic--geometric mean inequality. The
+exponent is $d+2$ on the square, $d+5/2$ with a leaf, and $d+3$ on
+the ladder. We round the middle exponent up to $d+3$.
+
+With $T=d+3$ and $\beta=p^T/(1-q^{2d})$ this gives
+\[
+ \PP(\text{rooted attachment})=p^e q^{2ds-2e+t}\pi_r,\qquad
+ \pi_r\ge\theta\beta
+ \begin{cases}
+  p^{-1} &\text{for a bare square},\\
+  1      &\text{otherwise}.
+ \end{cases}
+\]
+There are four roots per square. Summing gives $4\theta\beta A/p$
+for the bare square and $4\theta\beta B/p$ for the decorated
+square, since $B$ includes an extra escape bond.
+The ladder has four roots of each type. Relative to the common factor
+$p^{10}q^{14d-17}$, each corner costs a factor $1/q$ and contributes
+two grains of excess and one of deficit. Each interior root contributes
+one of excess and two of deficit. Summing over orientations, the
+respective lower bounds on the excess and deficit per site are
+\[
+ 4(1+2/q)\theta\beta C,\qquad
+ 4(2+1/q)\theta\beta C.
+\]
+For each count we take the larger of the two lower bounds obtained
+in this section. The two squares give the same multiplier $\alpha$
+in~\eqref{sharp}.
+
+\section{From the Local Counts to the Density}\label{bulk}
+
+The two estimates make different demands on the pile. To count
+unused capacity we need only stability and a source outside the
+attachments. To count the excess over the internal edges we used
+the last toppling of each vertex. We therefore keep track of how
+many vertices in the observation cube have never toppled.
+
+\begin{claim}\label{local}
+Almost surely every subsequential weak limit $\mu$ of $\mu_n$ has a
+density $f$ satisfying $f\le\theta\lambda_+^*$ almost everywhere.
+For each closed axis-parallel cube $J$ of positive volume with rational
+vertices and $0\notin J$, put
+\[
+ T_n(J)=\#\{x\in V\cap(o+RJ):u_n(x)=0\}.
+\]
+Along the same subsequence,
+\[
+ \frac{\mu(J)}{|J|}+d\liminf_n\frac{T_n(J)}{n|J|}
+ \ \ge\ \theta\lambda_-^* .
+\]
+In particular, if the lower limit vanishes for every such $J$ in an
+open set $O$, then $f\ge\theta\lambda_-^*$ almost everywhere in $O$.
+\end{claim}
+
+\begin{proof}
+Fix a closed rational cube $J$ of positive volume away from zero.
+Put $U_n=V\cap(o+RJ)$ and $v_n=n|J|$. Let $N_A,N_B$ count the bare
+squares and squares with a leaf wholly contained in $U_n$. Write
+$N_c,N_i$ for the numbers of complete ladders with corner and interior
+roots. All counts refer to attachments as in Section~4. We have
+\begin{align}
+ \sum_{x\in U_n} h_n(x)
+ &\le \sum_{x\in U_n}(\deg(x)-1)-N_A-N_c-2N_i,\label{upper}\\
+ \sum_{x\in U_n} h_n(x)
+ &\ge |E(U_n)|+N_B+2N_c+N_i-d\,T_n(J).\label{lower}
+\end{align}
+For~\eqref{upper}, the source lies outside $U_n$, so we may use the
+total mass bound of Lemma~\ref{burn} on each attachment and add the
+deficits. For~\eqref{lower}, let $Z$ be the set of vertices in $U_n$
+that have never toppled. On $U_n\setminus Z$ use~\eqref{elementary}
+with the excess of every attachment contained there. Each vertex of
+$Z$ retains at least one grain from each neighbour in $U_n\setminus Z$.
+Thus the only edges lost are those in $E(Z)$.
+
+The error term in~\eqref{lower} must also cover the excess of
+each attachment that meets $Z$. After paying for the missing edges,
+we have
+\[
+ d|Z|-|E(Z)|=\sum_{x\in Z}\left(d-\tfrac12\deg_Z(x)\right).
+\]
+Consider a contributing attachment that meets $Z$. If $r\in Z$ then
+all of $S$ lies in $Z$, since no grain could enter through $r$.
+Each attachment with positive excess has at least four nonroots of
+degree at most three. Their terms in the sum give at least two units.
+If $r\notin Z$, put $A_0=S\cap Z\ne\varnothing$. Every neighbour in
+$Z$ of a site in $A_0$ lies in $A_0$. These sites contribute
+$d|A_0|-|E(A_0)|\ge d$, since along every coordinate axis the finite
+set has at least two missing bond ends. In either case the nonroots
+cover the full loss, at most two grains. The nonroot sets are disjoint.
+This proves~\eqref{lower}.
+
+Apply the spatial ergodic theorem for the independent bond field to
+cluster membership, degree on the cluster and the attachment counts
+at a site. Each is a bounded function of the translated environment,
+even when it involves a path to infinity. The bond field is ergodic
+under translations, and the lattice boxes $F_n=(RJ)\cap\Z^d$ form
+a tempered F{\o}lner sequence as in~\cite{Lin}. Indeed a fixed translation
+changes $O(R^{d-1})$ sites, while $\bigcup_{k<n}(F_n-F_k)$ lies in a box
+of side $O_J(R)$ and $|F_n|\sim n|J|$.
+Translating by the fixed source, requiring entire attachments to lie in
+the cube and replacing the half-sum of degrees by the internal edge count
+each cost $O(R^{d-1})$ in the sums. Thus
+\[
+ \frac{|E(U_n)|}{v_n}\longrightarrow\theta m,\qquad
+ \frac1{v_n}\sum_{x\in U_n}(\deg(x)-1)\longrightarrow\theta(2m-1).
+\]
+The attachment counts divided by $v_n$ converge to the intensities
+estimated in Section~4. These statements hold simultaneously for
+all rational cubes and all fixed lattice translates.
+
+Stability bounds $\mu_n$ by $(2d-1)/n$ times the counting measure on
+the rescaled lattice. Testing against nonnegative continuous functions
+of compact support and taking Riemann sums shows that every limit has
+a density $f\le 2d-1$. In particular $\mu(\partial J)=0$ and along the
+subsequence
+\[
+  \frac1{v_n}\sum_{x\in U_n}h_n(x)
+  \longrightarrow \frac{\mu(J)}{|J|}.
+\]
+Divide~\eqref{upper} by $v_n$ and pass to the limit to bound this
+average above by $\theta\lambda_+^*$. Move $dT_n(J)$ to the left
+in~\eqref{lower}, divide by $v_n$ and take a lower limit. This gives
+the asserted cube inequality. Differentiation along shrinking dyadic
+cubes gives the pointwise statements almost everywhere.
+\end{proof}
+
+This is where we use the interior toppling conclusion of
+Bou-Rabee's theorem~\cite{BR}. Take $O=D$ in Proposition~\ref{local}.
+For each such cube inside the ball, $T_n(J)=0$ eventually.
+By~\eqref{scale} the density in the ball is $\rho$. Division by
+$\theta>0$ proves the bounds on $\lambda$ in Proposition~\ref{main}.
+
+\section{Eliminating the Mean Degree}
+
+\paragraph{How many first steps lead to infinity?}
+Conditioning on membership in the infinite cluster biases the
+degree at the origin. To compute this bias, expose every bond except
+those at zero. Suppose $k$ neighbours reach
+infinity without zero. For $0\in V$ we need $k\ge1$ and at least one of
+the corresponding $k$ bonds open. Conditional on the exposure and this
+event, the other $2d-k$ bonds retain their original law. The mean degree is
+\[
+ (2d-k)p+\frac{kp}{1-q^k}=2dp+\frac{kpq^k}{1-q^k}.
+\]
+The correction decreases with $k$ since $(q^{-k}-1)/k$ is an increasing
+secant slope of the convex function $q^{-x}$. The endpoints $2d$ and $1$
+give $dp/(1-q^{2d})\le m\le dp+q/2$ after averaging and halving.
+
+For a neighbour $y$ let $A_y$ be the event that the bond $0y$ is
+open and $y$ reaches infinity without zero. Write $J$ for the number
+of these events that occur. Given the exposure, $J$ is binomial with
+parameters $k,p$ and $\{0\in V\}=\{J\ge1\}$. In the preceding formula
+the correction $kpq^k/(1-q^k)$ is $q$ times the conditional probability
+that $J=1$ given the exposure and $J\ge1$. Consequently
+\begin{equation}\label{one}
+ 2m-2dp=q\,u,\qquad u=\PP(J=1\mid 0\in V).
+\end{equation}
+
+On $A_y$, an open path from $0$ to $y$ avoiding the bond $0y$ gives
+a second possible first step. Indeed one can follow this path and
+then an infinite ray from $y$ avoiding zero, erasing loops.
+For each of the $2d-2$ unit coordinate vectors $z$ of either sign
+perpendicular to $y$, consider the path $(0,z,y+z,y)$. Fix one such
+$z$ and add the path
+\[
+ (0,-y,-y+z,-y+2z,2z,y+2z,2y+2z,2y+z,2y,y).
+\]
+Figure~\ref{detours} shows all three paths when $d=2$.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.16cm,y=.94cm,font=\small,
+    direct/.style={dashed,draw=black!60,line width=.8pt},
+    quick/.style={draw=ink,line width=1.25pt},
+    longpath/.style={draw=orange!76!black,line width=1.25pt}]
+\foreach \shift in {0,7.3}{
+ \begin{scope}[xshift=\shift cm]
+ \foreach \i in {-1,0,1,2}{
+  \draw[black!14] (\i,-1)--(\i,2) (-1,\i)--(2,\i);}
+ \draw[direct] (0,0)--(1,0);
+ \draw[quick] (0,0)--(0,1)--(1,1)--(1,0);
+ \draw[quick] (0,0)--(0,-1)--(1,-1)--(1,0);
+ \ifdim\shift pt>0pt
+   \draw[longpath] (0,0)--(-1,0)--(-1,1)--(-1,2)--(0,2)--(1,2)--(2,2)--(2,1)--(2,0)--(1,0);
+   \node at (.5,-1.62) {\textbf{(b)}\enspace A third path of length nine};
+ \else
+   \node at (.5,-1.62) {\textbf{(a)}\enspace Two paths of length three};
+ \fi
+ \foreach \i in {-1,0,1,2}{\foreach \j in {-1,0,1,2}{
+  \fill (\i,\j) circle (1.35pt);}}
+ \foreach \i/\name in {0/0,1/y}{
+  \node[draw,circle,fill=white,inner sep=1pt,minimum size=5.1mm] at (\i,0) {$\name$};}
+ \node[left] at (0,1) {$z$};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Detours around the dashed bond $0y$ in the plane.
+The three paths in (b) share their endpoints but no bond. Thus the
+probability that each path has a closed bond is $(1-p^3)^2(1-p^9)$.
+In higher dimensions each additional coordinate direction supplies
+two more three-step paths.}
+\label{detours}
+\end{figure}
+The paths are pairwise edge-disjoint. The probability that each
+contains a closed bond is therefore $s_p$. Fix all bonds outside the
+paths. On the remaining finite set of bonds, failure of all the detours
+is a decreasing event of probability $s_p$, while $A_y$ is increasing.
+The unexposed bonds still have a product law. Harris's
+inequality~\cite{Harris} applies to $A_y$ and the complement of the
+failure event~\cite[Theorem~4.11]{Grimmett}. The conditional probability
+that $A_y$ occurs and all detours fail is therefore at most $s_p$
+times the conditional probability of $A_y$. Averaging over
+the exterior bonds gives
+$\PP(A_y,J=1)\le s_p\PP(A_y)$. Summing over $y$ and dividing by $\theta$
+gives
+\[
+ u\le s_p\,\EE[J\mid J\ge1]\le s_p\big(u+2d(1-u)\big).
+\]
+Solving for $u$ in~\eqref{one} proves the upper bound in~\eqref{degree}.
+
+\paragraph{Finite clusters near full occupancy.}
+Only the singleton and the two-site cluster are needed for the
+expansion~\eqref{expansion}. We give the boundary count that controls
+all larger clusters, including ones of arbitrarily large diameter.
+
+Let $K$ be a finite connected set containing zero. Fill the finite
+components of its complement to form $\widehat K$, using lattice
+adjacency irrespective of bond states. There is only one infinite
+component of the complement since the exterior of a large lattice box
+is connected for $d\ge2$. Each filled component neighbours $K$. Thus
+both $\widehat K$ and its complement are connected. Write $\Pi$ for
+the lattice bonds between them. The inner endpoint of each such bond
+lies in $K$, so if $K$ is the open cluster of zero, all of $\Pi$ is
+closed.
+
+Call two bonds adjacent if they lie in a common unit square.
+Then $\Pi$ is connected. In the dual lattice this is the connectivity
+of the exterior plaquettes in Grimmett, Holroyd and
+Kozma~\cite[Lemma~3.1]{GHK}. We give the argument in terms of bonds.
+
+Each square contains an
+even number of boundary bonds, all in the same adjacency component
+if any occur. Consequently each component of $\Pi$ has even intersection
+with every closed lattice walk, counting multiplicities. To see this,
+commute consecutive perpendicular steps, which changes the walk by a
+unit square, then cancel opposite steps within each coordinate direction.
+If two boundary bonds belonged to different components, we could join
+their inner endpoints in $\widehat K$ and their outer endpoints in
+its complement. The resulting walk crosses each of those two components
+just once.
+
+If $|\Pi|=k$, the first boundary bond along the positive first axis
+has at most $k$ possible positions. Every preceding site on the axis
+lies on a different line parallel to the second axis, with at least
+two boundary bonds on each such line. Starting at this first bond, a
+walk of length $2k-2$ through the adjacency graph can visit all of
+$\Pi$ by traversing a spanning tree twice. There are at most
+\[
+ k[6(d-1)]^{2k-2}
+\]
+possible boundaries, since each bond belongs to $2(d-1)$ unit squares.
+In particular, for fixed $h$ the probability of a closed boundary of
+size at least $h$ around zero is $O_{d,h}(q^h)$ as $q\downarrow0$, by
+summing the count times $q^k$.
+
+When $|K|\ge3$, it contains a connected triple. A straight triple
+meets $1+3(d-1)$ coordinate lines and a bent triple meets
+$2+2+3(d-2)$, both $3d-2$. Each line supplies at least two boundary
+bonds. Thus the probability that the open cluster of zero is finite
+and has at least three sites is $O_d(q^{6d-4})$. A singleton has
+probability $q^{2d}$, and a specified neighbouring pair needs one open
+bond and $4d-2$ closures. Since the origin has degree zero or one in
+these two cases, respectively,
+\[
+\begin{aligned}
+ \theta &= 1-q^{2d}-2dp\,q^{4d-2}+O_d(q^{6d-4}),\\
+ \theta m&=dp-dp\,q^{4d-2}+O_d(q^{6d-4}).
+\end{aligned}
+\]
+Dividing gives
+\[
+ m=dp+dp\,q^{2d}+dp(2dp-1+q^2)q^{4d-2}+O_d(q^{6d-4}).
+\]
+The $q^2$ in the parentheses comes from the square of the isolation
+probability in $1/\theta$. Since $2dp-1+q^2=p(2d-1-q)$ this proves
+\eqref{expansion}.
+
+\paragraph{The probability of escape at a specified root.}
+The same boundary count gives the first correction to $\pi_r$ for
+each attachment. Recall that $t$ is the degree of $r$ within $H$.
+We claim that
+\begin{equation}\label{rootexpansion}
+ \pi_r=1-q^{2d-t}+O_d(q^{2d-1}).
+\end{equation}
+Delete $S$ from the lattice and consider the open component $K$ of
+$r$ in the remaining graph. Its probability of being a singleton is
+exactly $q^{2d-t}$. If it is finite and larger, take a neighbour
+$v\in K$ of $r$. Each of the $2d-1$ signed coordinate rays from $v$
+other than the one towards $r$ avoids $S$. Indeed, if $v$ is outside
+$B_0$ all these rays remain outside. The only other case is a leaf
+transverse to the square, with $v$ one step from $r$ in that transverse
+direction. The core is then in the layer behind $v$, and the leaf
+differs from $v$ in two coordinates.
+
+Form $\widehat K$ and $\Pi$ in the full lattice as above, with the
+origin translated to $r$. Each of those rays crosses $\Pi$ on a
+distinct bond disjoint from $S$. All boundary bonds avoiding $S$ must
+be closed. Thus for a fixed boundary of size $k$ that can occur here
+at least $\max\{2d-1,k-2d|S|\}$ specified bonds are closed. Summing
+the preceding count with $q^{\max\{2d-1,k-2d|S|\}}$ in place of $q^k$
+gives $O_d(q^{2d-1})$, since $|S|\le7$. This proves
+\eqref{rootexpansion}.
+
+In particular the square deficit and decorated-square excess per
+cluster vertex are asymptotic to $4A$ and $4B$. The ladder excess and
+deficit are asymptotic to $8C/q$ and $4C/q$, respectively, since corner
+roots dominate. Thus~\eqref{sharp} captures the leading contributions
+of these shapes. The remaining part of the cluster can contribute to
+both gaps between $\lambda$ and the elementary bounds.
+
+\paragraph{A lower bound from cycles.}
+Let $W$ be a lattice box and $U=W+\{-1,0,1\}^d$.
+For $x\in W$ and $j>1$, count the square based at $x$ with sides
+$e_1,e_j$ if all four bonds are open and the square belongs to $V$.
+Delete its $j$-bond at $x+e_1$. These bonds are distinct.
+
+Every nonempty $S\subseteq W\cap V$ has an open bond leaving it.
+Among these crossings choose $\{y,z\}$ minimizing $\min(y_1,z_1)$.
+If it had been deleted, one of the other three sides of its square
+would cross the cut with a smaller minimum. Thus a crossing remains. Starting with $S=W\cap V$, remove the inside
+endpoint of a surviving crossing and repeat. This gives $|W\cap V|$
+distinct surviving bonds in $U$.
+Adding back the deleted bonds, we have at most half the sum of open
+degrees in $U\cap V$.
+
+A square with all four bonds open belongs to $V$ precisely when some $F_r$ of Section~4
+occurs. Their union uses none of the four bonds. By Lemma~\ref{exit},
+the probability of counting a given square is at least $p^4\theta g_4$.
+Taking expectations gives
+$|W|\theta[1+(d-1)p^4g_4]\le |U|\theta m$.
+Letting the side length tend to infinity proves~\eqref{degree}.
+
+\paragraph{Which density is bounded?}
+A bare square illustrates why it matters which quantity we average.
+For the single-source pile the three nonroot heights are
+$(1,0,1)$ after all four vertices have toppled. For the least integer
+superharmonic extension with a prescribed integer value at $r$, the
+minimum principle forces every value to be at least that boundary
+value, and the constant extension attains it. Its negative Laplacian
+is therefore zero throughout $S$. The bounds on $\lambda$ concern
+the grain heights of the single-source pile. Transferring them to the
+charges of a least superharmonic extension would require a separate
+argument.
+
+\paragraph{Lean verification.}
+The theorem \texttt{density\_theorem} in \texttt{DensityFinal}
+proves~\eqref{sharp} and the strict inequalities above for
+$d\ge2$ and $p_c(d)<p<1$. It uses the probability space and ball
+theorem of~\cite{BR}. The finite proof follows the legal firing list
+on each attachment. The disjointness argument lets us add the gains,
+with a charge of at most $d$ per untoppled vertex. In a box strictly
+inside the limiting ball and away from the source, this charge
+eventually vanishes. The grain, edge and attachment counts all refer
+to that same box.
+
+The degree bounds and the expansion follow from the Bernoulli bond
+law. For Proposition~\ref{local}, \texttt{FreeLocal} starts with an
+arbitrary weakly convergent subsequence. Stability gives absolute
+continuity. The count estimate passes to boxes off the origin, and
+differentiation gives the bounds on the density. This proof uses no
+ball theorem.
+
+\paragraph{Acknowledgements.}
+AI systems were used to develop the arguments, check the finite
+examples and write the manuscript.
+
+\par\medskip\noindent\textbf{Supplementary material.}\enspace
+The \proofhref{https://github.com/SamPetkov/sandpile-density}{companion repository on GitHub} contains the \proofhref{https://github.com/SamPetkov/sandpile-density/blob/main/lean/DensityFinal.lean}{Lean proof of the density bounds} and the code for the finite checks.
+The \href{https://hexagonmath.org/2612.02621v1}{original version on Hexagon} remains available.
+\par\medskip
+\begin{thebibliography}{99}
+\small
+\bibitem{BK}
+R.~M. Burton and M.~Keane,
+\href{https://doi.org/10.1007/BF01217735}{Density and uniqueness in percolation},
+\emph{Commun. Math. Phys.} \textbf{121} (1989), 501--505.
+\bibitem{Grimmett}
+G.~R. Grimmett,
+\href{https://www.statslab.cam.ac.uk/~grg1000/books/pgs-rev3.pdf}{\emph{Probability on Graphs: Random Processes on Graphs and Lattices}},
+author's revision of 5 July 2012, Theorems~4.11 and~5.22.
+\bibitem{Dhar}
+D.~Dhar,
+\href{https://doi.org/10.1103/PhysRevLett.64.1613}{Self-organized critical state of sandpile automaton models},
+\emph{Phys. Rev. Lett.} \textbf{64} (1990), 1613--1616.
+\bibitem{BCD}
+A.~Bou-Rabee, W.~Cooperman and P.~Dario,
+\href{https://doi.org/10.1090/tran/9264}{Rigidity of harmonic functions on the supercritical percolation cluster},
+\emph{Trans. Amer. Math. Soc.} \textbf{378} (2025), 3823--3896.
+\bibitem{BR}
+A.~Bou-Rabee, \emph{The sandpile on the supercritical percolation cluster}.
+Manuscript, revision \texttt{bdd562e}.
+\proofhref{https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/bdd562e88db5bf18f57a774aa02834962936cec7/paper/sections/intro.tex\#L9-L25}{Theorem 1.1(a)}
+and \proofhref{https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/bdd562e88db5bf18f57a774aa02834962936cec7/paper/sections/sandpile.tex\#L1-L39}{sandpile comparison}.
+\bibitem{PS}
+W.~Pegden and C.~K. Smart,
+\href{https://doi.org/10.1215/00127094-2079677}{Convergence of the Abelian sandpile},
+\emph{Duke Math. J.} \textbf{162} (2013), 627--642.
+\bibitem{LP}
+L.~Levine and Y.~Peres,
+\href{https://arxiv.org/pdf/1106.2226v3}{The looping constant of $\Z^d$},
+arXiv:1106.2226v3 (2012).
+\bibitem{CS}
+S.~Caracciolo and A.~Sportiello,
+\href{https://doi.org/10.1088/1742-5468/2012/09/P09013}{Exact integration of height probabilities in the Abelian Sandpile Model},
+\emph{J. Stat. Mech. Theory Exp.} (2012), P09013.
+\bibitem{FLW}
+A.~Fey, L.~Levine and D.~B. Wilson,
+\href{https://doi.org/10.1103/PhysRevE.82.031121}{Approach to criticality in sandpiles},
+\emph{Phys. Rev. E} \textbf{82} (2010), 031121.
+\bibitem{LR}
+Y.~Le Borgne and D.~Rossin,
+\href{https://doi.org/10.1016/S0012-365X(02)00347-3}{On the identity of the sandpile group},
+\emph{Discrete Math.} \textbf{256} (2002), 775--790.
+\bibitem{FR}
+A.~Fey-den Boer and F.~Redig,
+\href{https://doi.org/10.1007/s10955-007-9450-6}{Limiting shapes for deterministic centrally seeded growth models},
+\emph{J. Stat. Phys.} \textbf{130} (2008), 579--597.
+\bibitem{LP09}
+L.~Levine and Y.~Peres,
+\href{https://doi.org/10.1007/s11118-008-9104-6}{Strong spherical asymptotics for rotor-router aggregation and the divisible sandpile},
+\emph{Potential Anal.} \textbf{30} (2009), 1--27.
+\bibitem{DharReview}
+D.~Dhar,
+\href{https://doi.org/10.1016/j.physa.2006.04.004}{Theoretical studies of self-organized criticality},
+\emph{Physica A} \textbf{369} (2006), 29--70.
+\bibitem{Jarai}
+A.~A. J\'arai,
+\href{https://arxiv.org/pdf/1401.0354v3}{Sandpile models},
+arXiv:1401.0354v3 (2018).
+\bibitem{HLM}
+A.~E. Holroyd, L.~Levine, K.~M\'esz\'aros, Y.~Peres, J.~Propp and D.~B. Wilson,
+\href{https://doi.org/10.1007/978-3-7643-8786-0_17}{Chip-firing and rotor-routing on directed graphs},
+in \emph{In and Out of Equilibrium 2}, Progr. Probab. \textbf{60} (2008), 331--364.
+\bibitem{DS}
+M.~Dukes and T.~Selig,
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s77dukes.pdf}{Decomposing recurrent states of the Abelian sandpile model},
+\emph{S\'eminaire Lotharingien de Combinatoire} \textbf{77} (2018), B77g, 25~pp.
+\bibitem{FLP}
+A.~Fey, L.~Levine and Y.~Peres,
+\href{https://doi.org/10.1007/s10955-009-9899-6}{Growth rates and explosions in sandpiles},
+\emph{J. Stat. Phys.} \textbf{138} (2010), 143--159.
+\bibitem{AVV}
+C.~A. Alfaro, C.~E. Valencia and M.~C. Vargas,
+\href{https://arxiv.org/pdf/2008.13672v1}{Computing sandpile configurations using integer linear programming},
+arXiv:2008.13672v1 (2020).
+\bibitem{GL}
+Y.~Gao and R.~Li,
+\href{https://doi.org/10.1016/j.dam.2020.08.028}{Compatible recurrent identities of the sandpile group and maximal stable configurations},
+\emph{Discrete Appl. Math.} \textbf{288} (2021), 123--137.
+\bibitem{KW}
+A.~Kassel and D.~B. Wilson,
+\href{https://doi.org/10.4169/amer.math.monthly.123.1.19}{The looping rate and sandpile density of planar graphs},
+\emph{Amer. Math. Monthly} \textbf{123} (2016), 19--39.
+\bibitem{Merino}
+C.~Merino L\'opez,
+\href{https://doi.org/10.1007/BF02558479}{Chip firing and the Tutte polynomial},
+\emph{Ann. Comb.} \textbf{1} (1997), 253--259.
+\bibitem{Lin}
+E.~Lindenstrauss,
+\href{https://doi.org/10.1007/s002220100162}{Pointwise theorems for amenable groups},
+\emph{Invent. Math.} \textbf{146} (2001), 259--295.
+\bibitem{Harris}
+T.~E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}{A lower bound for the critical probability in a certain percolation process},
+\emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+\bibitem{GHK}
+G.~R. Grimmett, A.~E. Holroyd and G.~Kozma,
+\href{https://doi.org/10.1017/S030500411300073X}{Percolation of finite clusters and infinite surfaces},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{156} (2014), 263--279.
+\end{thebibliography}
+\end{document}

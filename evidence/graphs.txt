@@ -1,0 +1,4 @@
+root 0 heights 0 1 0 1 surplus, deficit [ 0, 1 ] subsets checked 7
+root 0 heights 0 1 2 1 0 surplus, deficit [ 1, 0 ] subsets checked 15
+root 0 heights 0 2 2 1 1 2 1 1 surplus, deficit [ 2, 1 ] subsets checked 127
+root 1 heights 1 0 1 1 1 2 2 0 surplus, deficit [ 1, 2 ] subsets checked 127

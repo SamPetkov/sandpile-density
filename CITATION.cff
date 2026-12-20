@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these proofs and examples."
+title: "Explicit Density Bounds for a Single-Source Sandpile on the Infinite Percolation Cluster"
+authors:
+  - family-names: "Petkov"
+    given-names: "Samuil"
+    affiliation: "École normale supérieure, Université PSL"
+url: "https://hexagonmath.org/2612.02621v1"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Petkov"
+      given-names: "Samuil"
+  title: "Explicit Density Bounds for a Single-Source Sandpile on the Infinite Percolation Cluster"
+  journal: "Hexagon"
+  year: 2026
+  url: "https://hexagonmath.org/2612.02621v1"
